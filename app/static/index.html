@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Medical LLM Assistant</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Medical AI assistant">
+        <aside class="sidebar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <div>
+              <h1>Medical LLM</h1>
+              <p>Research assistant</p>
+            </div>
+          </div>
+
+          <div class="status-panel">
+            <div class="status-row">
+              <span id="statusDot" class="status-dot"></span>
+              <span id="statusText">Checking API...</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Model</dt>
+                <dd id="modelName">-</dd>
+              </div>
+              <div>
+                <dt>Device</dt>
+                <dd id="deviceName">-</dd>
+              </div>
+            </dl>
+          </div>
+
+          <form id="settingsForm" class="settings">
+            <label>
+              Max tokens
+              <input id="maxTokens" type="number" min="1" max="2048" value="300" />
+            </label>
+            <label>
+              Temperature
+              <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.5" />
+              <output id="temperatureValue">0.5</output>
+            </label>
+            <label>
+              Top P
+              <input id="topP" type="range" min="0.1" max="1" step="0.05" value="0.9" />
+              <output id="topPValue">0.9</output>
+            </label>
+          </form>
+        </aside>
+
+        <section class="chat-panel">
+          <header class="chat-header">
+            <div>
+              <p class="eyebrow">Fine-tuned Llama 3 + QLoRA</p>
+              <h2>Ask a medical Q&A demo question</h2>
+            </div>
+            <button id="clearChat" class="icon-button" type="button" title="Clear chat" aria-label="Clear chat">
+              <span aria-hidden="true">×</span>
+            </button>
+          </header>
+
+          <div id="messages" class="messages" aria-live="polite">
+            <article class="message assistant">
+              <div class="avatar">AI</div>
+              <div class="bubble">
+                <p>Hello. Ask a symptom or health-related question and I will call your FastAPI model.</p>
+                <small>This demo is not medical advice.</small>
+              </div>
+            </article>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <textarea
+              id="prompt"
+              rows="3"
+              placeholder="Example: I have had a dry cough for three weeks with no fever. Should I be worried?"
+              required
+            ></textarea>
+            <button id="sendButton" type="submit">
+              <span>Send</span>
+            </button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
