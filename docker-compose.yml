@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - hf-cache:/data/hf-cache          # persist downloaded model weights
+      - ./outputs:/srv/outputs:ro        # mount the trained LoRA adapter
+    # Uncomment to run on an NVIDIA GPU (requires nvidia-container-toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  hf-cache:
